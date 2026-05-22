@@ -10,7 +10,7 @@ http:
     type: json
     data: |-
       {
-        "title":"Do HomeWork",
+        "title":"Do CP",
         "completed":false
       }
   auth: inherit

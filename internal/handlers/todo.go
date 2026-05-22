@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"log"
 	"net/http"
 	"todo_api/internal/repository"
 
@@ -28,10 +29,25 @@ func CreateTodoHandler(pool *pgxpool.Pool) gin.HandlerFunc {
 			ctx.JSON(http.StatusInternalServerError, gin.H{
 				"error": err.Error(),
 			})
+			return
 		}
 
 		ctx.JSON(http.StatusCreated, gin.H{
 			"todo": todo,
 		})
+	}
+}
+
+func GetAllTodosHandler(pool *pgxpool.Pool) gin.HandlerFunc {
+	return func(ctx *gin.Context) {
+		todos, err := repository.GetAllTodos(pool)
+		if err != nil {
+			ctx.JSON(http.StatusInternalServerError, gin.H{
+				"error": "The Server encountered an internal server error, Please try again after some time",
+			})
+			log.Print(err.Error())
+			return
+		}
+		ctx.JSON(http.StatusOK, todos)
 	}
 }
